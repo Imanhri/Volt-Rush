@@ -23,14 +23,5 @@ Volt Rush is a browser-based 3D endless runner inspired by *Pepsiman* and made w
 | Pause / Resume | `Esc` or `P` |
 | Toggle sound | `M` |
 
-## Run locally
-
-Open `index.html` directly in a modern browser with WebGL 2 support.
-
-Alternatively, start a local static server from the project directory:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit [http://localhost:8000](http://localhost:8000).
+## Try it 
+Visit https://imanhri.github.io/Volt-Rush/
