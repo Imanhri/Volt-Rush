@@ -1,12 +1,6 @@
 # Volt Rush
 
-<<<<<<< HEAD
-Volt Rush is a browser-based 3D endless runner inspired by *Pepsiman* and made with Astra 6.3, with Spider-Man-inspired web-swinging through New York City. Built with Three.js, the game generates its models, textures, and audio procedurally. Everything runs from a single `index.html` file with no build step.
-=======
-[Play Volt Rush in your browser](https://imanhri.github.io/Volt-Rush/)
-
 Volt Rush is a 3D endless runner inspired by *Pepsiman*, with Spider-Man-inspired web-swinging through New York City. The game was made with AI and uses Three.js to render a city built from procedurally generated models and textures. The game and its synthesized audio run from a single `index.html` file with no build step.
->>>>>>> f80e1ea (- Add cinematic lighting, shadows, bloom and procedural PBR textures)
 
 ## Features
 
