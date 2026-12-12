@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Volt Rush | New York City Endless Runner</title>
 <meta name="description" content="Run through New York City in 3D. Collect energy orbs and swing over traffic.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071024'/%3E%3Cpath d='M15 3H26L17 13H24L7 30L13 18H6Z' fill='%23c0ff21'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#071124;--volt:#c2ff28;--pad:clamp(18px,3.8vw,80px);--rail:clamp(68px,11vh,114px)}
-body{margin:0;overflow:hidden;background:var(--ink);color:white;font-family:Arial,Helvetica,sans-serif;user-select:none;touch-action:none}
-canvas{display:block}
-button{color:inherit;cursor:pointer;font:inherit;border:0;pointer-events:auto}
+html,body{overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--ink);color:white;font-family:Arial,Helvetica,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{display:block;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+button{color:inherit;cursor:pointer;font:inherit;border:0;pointer-events:auto;touch-action:manipulation}
 button:focus-visible{outline:3px solid white;outline-offset:4px}
 svg{display:block;fill:currentColor}
 .screen,#hud,#tools,#shade,#flash{position:fixed;inset:0;pointer-events:none}
@@ -112,7 +113,6 @@ h1{font-size:clamp(38px,7vw,100px);font-style:italic;letter-spacing:-.05em;margi
 #help h1{font-size:min(6vh,8vw)}
 #loading{position:fixed;inset:0;display:grid;place-items:center;background:#061129;color:var(--volt);font:bold italic 22px Arial}
 .touch{display:none}
-@media (pointer:coarse){.touch{display:inline}.keys{display:none}#charge{pointer-events:auto}#controls kbd{display:none}#controls .ctrl{flex-direction:column}#controls .ctrl:before{font-size:1.55em;color:var(--volt);content:"↔"}#controls .ctrl:nth-child(3):before{content:"↑"}#controls .ctrl:nth-child(5):before{content:"↓"}#controls .ctrl:nth-child(7):before{content:"Tap";font-size:1em} }
 @media (max-aspect-ratio:1/1){
  #hero{width:min(59vw,44vh);left:6vw;top:35%}
  #title .hint,#title .cta{width:100%}
@@ -157,6 +157,81 @@ h1{font-size:clamp(38px,7vw,100px);font-style:italic;letter-spacing:-.05em;margi
  .modes button{font-size:clamp(9px,2.8vh,12px)}
  #title .cta{padding:.55em 0}
 }
+/* The street fills the display. Keep interactive elements clear of cutouts. */
+@media (any-pointer:coarse), (max-width:740px){
+ :root{
+  --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);
+  --left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);
+  --edge:clamp(8px,2.6vw,16px)
+ }
+ .touch{display:inline}.keys,#charge kbd,#controls kbd{display:none}
+ .screen{padding:var(--top) var(--right) var(--bottom) var(--left)}
+ #hud,#tools{inset:calc(var(--top) + 10px) calc(var(--right) + var(--edge)) auto calc(var(--left) + var(--edge));gap:6px}
+ #hud{flex-wrap:wrap;padding-right:98px}
+ .icon{width:44px;flex-shrink:0}
+ #pause{color:var(--volt);border-color:#c2ff2899}
+ .icon:active{background:#304567}
+ .readout,body:not([data-state=title]) #record{padding:7px 9px;gap:6px;border-radius:8px}
+ #record svg{width:21px}
+ #best,#score,#meters,#combo{font-size:clamp(15px,3.8vw,20px)}
+ small{font-size:9px;letter-spacing:.08em}
+ #record small{white-space:nowrap}
+ body[data-state=playing] #hud{gap:5px}
+ #charge{
+  left:auto;right:calc(var(--right) + var(--edge));bottom:calc(var(--bottom) + 16px);
+  min-height:66px;padding:10px 15px 11px 12px;gap:9px;border-radius:18px;
+  background:#061129f2;border:2px solid var(--volt);box-shadow:0 4px 16px #02091680;
+  font-size:12px;line-height:1.1;touch-action:none;-webkit-touch-callout:none
+ }
+ #charge .touch{display:block;margin-bottom:3px;font-size:15px;font-style:italic;letter-spacing:.035em}
+ #charge svg{width:23px}
+ #charge[aria-disabled=false]{background:var(--volt);color:var(--ink);text-shadow:none}
+ #charge[aria-disabled=false] svg{color:inherit}
+ #charge[aria-disabled=false] #fill{background:var(--ink)}
+ #charge[aria-disabled=false]:active{transform:scale(.94)}
+ #charge[aria-disabled=true]{border-color:#8da5c4;color:#c5d3eb}
+ #bar{width:100px;margin-top:6px;height:4px}
+ #hero{left:max(6vw,calc(var(--left) + 14px))}
+ #controls{padding:0 var(--right) var(--bottom) var(--left);height:calc(clamp(48px,10vh,82px) + var(--bottom));
+  gap:0;justify-content:space-evenly;font-size:clamp(11px,2.9vw,15px)}
+ #controls .ctrl{flex-direction:column;flex-wrap:nowrap;gap:3px;width:auto}
+ #controls .ctrl span{margin:0;width:auto}
+ #controls .ctrl::before{font-size:1em;color:var(--volt);font-weight:900;content:"Swipe ↔"}
+ #controls .ctrl:nth-child(3)::before{content:"Swipe ↑"}
+ #controls .ctrl:nth-child(5)::before{content:"Swipe ↓"}
+ #controls .ctrl:nth-child(7)::before{content:"Tap"}
+ #help table{display:none}
+ #help .touch{display:block;line-height:1.5;color:var(--volt)}
+ #help .panel,#over .panel{padding:10px;max-width:100%}
+ #help .cta,#over .cta,#title .cta,#pause-actions .cta{min-height:44px}
+ #over .hint{display:none}
+ #near{top:max(22%,calc(var(--top) + 112px))}
+}
+@media (max-width:560px){
+ body[data-state=playing] #hud{display:grid;grid-template-columns:repeat(3,max-content)}
+ body[data-state=playing] #record{grid-column:1/-1;justify-self:start;padding:5px 8px}
+ body[data-state=playing] #record div{display:flex;align-items:center;gap:7px}
+ body[data-state=playing] #record small{margin:0}
+ body[data-state=playing] #record svg{width:15px}
+ body[data-state=playing] #best{font-size:13px}
+ #tools{flex-direction:column;align-items:flex-end}
+ .readout{padding:7px 6px}
+ #title-modes button{min-height:40px}
+}
+@media (max-height:510px) and (any-pointer:coarse), (max-height:510px) and (max-width:740px){
+ #hud,#tools{top:calc(var(--top) + 6px)}
+ #best,#score,#meters,#combo{font-size:15px}
+ .readout,body:not([data-state=title]) #record{padding:6px}
+ #charge{bottom:calc(var(--bottom) + 8px);min-height:56px;padding:6px 12px;border-radius:14px}
+ #charge .touch{font-size:13px}
+ #charge svg{width:19px}
+ #bar{width:88px;margin-top:4px}
+ #help h1,#over h1{font-size:26px;margin:0}
+ #help .panel p,#over .panel p{font-size:12px;margin:6px 0}
+ #help .cta{margin-top:8px}
+ #controls{font-size:11px}
+ #near{top:calc(var(--top) + 64px)}
+}
 </style>
 </head>
 <body data-state="title">
@@ -199,7 +274,7 @@ h1{font-size:clamp(38px,7vw,100px);font-style:italic;letter-spacing:-.05em;margi
   <div><small>HIGH SCORE · <span id="active-mode"></span></small><span id="best">0</span></div>
  </div>
  <button type="button" id="charge" aria-label="Web swing" aria-describedby="cool" title="Web swing (E or Shift)"><svg viewBox="0 0 24 30"><path d="M11 1H23L14 12H21L3 29L9 17H1Z"/></svg>
- <span><span id="cool">Web ready</span><span id="bar"><span id="fill"></span></span></span><kbd>E</kbd></button>
+ <span><span class="touch" aria-hidden="true">WEB-SWING</span><span id="cool">Web ready</span><span id="bar"><span id="fill"></span></span></span><kbd>E</kbd></button>
 </div>
 <div id="paused" class="screen" role="dialog" aria-labelledby="paused-heading"><div class="panel">
   <h1 id="paused-heading">PAUSED</h1>
@@ -233,7 +308,7 @@ h1{font-size:clamp(38px,7vw,100px);font-style:italic;letter-spacing:-.05em;margi
   <tr><td class="key">M</td><td>Toggle music and sound effects</td></tr>
  </table>
  <p>Collect orbs to build your combo.<br>Swing from the ground, midair, or a slide.<br>Near misses earn 50 points × your difficulty multiplier.</p>
- <p class="touch">Swipe to move. Tap to jump. Tap the web meter or tap in midair to swing.</p>
+ <p class="touch">Swipe left or right to change lanes.<br>Swipe up to jump and down to slide.<br>Tap the street or WEB-SWING to swing.<br>Tap Ⅱ to pause or the speaker to mute.</p>
  <button class="cta" id="closeHelp">BACK</button>
 </div></div>
 <div id="tools">
@@ -448,9 +523,6 @@ const wasClicked = (button = 0) => _clicks.has(button);
 // A difficulty selection or Help click also counts as the first audio gesture.
 addEventListener('pointerdown', _unlockSound, {capture: true});
 addEventListener('pointerup', _unlockSound, {capture: true});
-renderer.domElement.addEventListener('pointerdown', event => {
-  _clicks.add(event.button);
-});
 renderer.domElement.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('mousedown', event => {
   if (event.target.closest('button')) event.preventDefault();
@@ -726,7 +798,9 @@ $('info').onclick = () => {
   }
 };
 $('closeHelp').onclick = () => show(_helpFrom);
-$('pause').onclick = () => show('paused');
+$('pause').onclick = () => {
+  if (state === 'playing') show('paused');
+};
 $('resume').onclick = () => show('playing');
 $('main-menu').onclick = () => {
   // Abandon the run without recording a loss or changing the selected difficulty.
@@ -741,21 +815,69 @@ addEventListener('visibilitychange', () => {
   if (document.hidden && state === 'playing') show('paused');
   syncMusic();
 });
+// Pointer events own gesture recognition. Keep native touch cancellation local
+// to the game surface so menu controls still receive normal taps and clicks.
+const canvas = renderer.domElement;
+const SWIPE_PX = 32, TAP_SLOP = 14, TAP_MS = 280;
 let gesture = null;
-renderer.domElement.addEventListener('pointerdown', e => {
-  if (state === 'playing') gesture = [e.clientX, e.clientY];
+function preventGameScroll(event) {
+  if (state === 'playing' && event.cancelable) event.preventDefault();
+}
+for (const name of ['touchstart', 'touchmove', 'touchend']) {
+  canvas.addEventListener(name, preventGameScroll, {passive: false});
+}
+
+canvas.addEventListener('pointerdown', event => {
+  if (gesture || event.isPrimary === false || event.button !== 0 || state === 'paused') return;
+  const mouse = event.pointerType === 'mouse';
+  if (mouse && state !== 'playing') {
+    _clicks.add(0);
+    return;
+  }
+  preventGameScroll(event);
+  gesture = {id: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp,
+             mouse, moved: false, consumed: false};
+  // Touch typically has implicit capture. Keep mouse drags on the canvas too.
+  if (event.isTrusted && !canvas.hasPointerCapture(event.pointerId)) canvas.setPointerCapture(event.pointerId);
 });
-renderer.domElement.addEventListener('pointerup', e => {
-  if (!gesture || state !== 'playing') return;
-  const dx = e.clientX - gesture[0], dy = e.clientY - gesture[1];
+
+function trackGesture(event) {
+  const g = gesture;
+  if (!g || g.id !== event.pointerId) return;
+  preventGameScroll(event);
+  if (g.consumed) return;
+  const dx = event.clientX - g.x, dy = event.clientY - g.y;
+  const travel = Math.max(Math.abs(dx), Math.abs(dy));
+  if (travel > TAP_SLOP) g.moved = true;
+  if (state !== 'playing' || travel < SWIPE_PX) return;
+  // Latch the first direction until release, even if the finger reverses.
+  g.consumed = true;
+  const horizontal = Math.abs(dx) > Math.abs(dy);
+  _stepPressed.add(horizontal ? (dx > 0 ? 'KeyD' : 'KeyA') : (dy > 0 ? 'KeyS' : 'KeyW'));
+}
+canvas.addEventListener('pointermove', trackGesture);
+canvas.addEventListener('pointerup', event => {
+  const g = gesture;
+  if (!g || g.id !== event.pointerId) return;
+  trackGesture(event); // A very fast flick may arrive without a move event.
   gesture = null;
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) {
+  if (g.consumed || g.moved) return;
+  if (state !== 'playing') {
+    // A menu tap can start a run, but dragging across a menu never does.
+    if (state !== 'paused') _clicks.add(0);
+  } else if (g.mouse) {
     if (y > 0) queueSwing();
     else _stepPressed.add('Space');
-  } else {
-    _stepPressed.add(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'KeyD' : 'KeyA') : (dy > 0 ? 'KeyS' : 'KeyW'));
+  } else if (event.timeStamp - g.start <= TAP_MS) {
+    queueSwing();
   }
 });
+function cancelGesture(event) {
+  if (gesture?.id === event.pointerId) gesture = null;
+}
+canvas.addEventListener('pointercancel', cancelGesture);
+canvas.addEventListener('lostpointercapture', cancelGesture);
+addEventListener('blur', () => { gesture = null; });
 $('charge').onclick = queueSwing;
 
 
